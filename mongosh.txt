@@ -1,0 +1,48 @@
+mongosh 
+
+show dbs
+
+use college
+
+db.student.insertOne( {name: "R", marks: 70, grade: "A"} )
+
+db.student.insertMany( [
+{name: "R", marks: 70, grade: "A", city: "Pune"},
+{name: "D", marks: 60, grade: "B", city: "Satara"},
+{name: "G", marks: 50, grade: "C", city: "Pune"},
+{name: "Kkk", marks: 70, grade: "A", city: "Bombay"}
+])
+
+db.student.find()
+
+db.student.findOne( {grade: "A"})
+
+db.student.find( {marks: 70 ,grade: "A"})
+
+db.student.find( { marks: {$gt: 60}} )
+
+db.student.find( { grade: {$in: ["B", "C"] } } )
+
+db.student.find( { $or : [{marks: {$lt: 65}}, {grade: "C" } ]} )
+
+db.student.updateOne( {name: "D"}, {$set: {marks: 100}}  )
+db.student.find()
+
+db.student.updateMany( {city : "Pune"}, {$set: {city: "My Pune"}} )
+db.student.find()
+
+db.student.replaceOne( {name: "Kkk"}, {name:"S", marks: 55, grade: "B+", city: "goa"} )
+db.student.find()
+
+db.student.insertOne( { name: "Z", subject: { marks: 70, grade: "A"} })
+db.student.find()
+
+db.student.find( {"subject.marks" : 70})
+
+db.student.deleteOne( {"city" : "goa"})
+db.student.find()
+
+db.student.deleteMany( {"city" : "My Pune"})
+db.student.find()
+
+db.dropDatabase()
